@@ -15,7 +15,7 @@ def fit_keep_lists(df, cols, min_share=MIN_SHARE):
 # encode_simple(...) 
 def encode_simple(df):
     return (
-        df.drop(["id", "Vintage"])
+        df.drop(["id", "Vintage"],strict=False)
           .with_columns(
               (pl.col("Gender") == "Male").cast(pl.Int8).alias("Gender"),
               (pl.col("Vehicle_Damage") == "Yes").cast(pl.Int8).alias("Vehicle_Damage"),
